@@ -1,0 +1,102 @@
+/*
+SASS and SCSS are same SCSS is an updated version of SASS and SASSS is a older version.
+To cover in SCCS
+
+1. Variables
+2. Nested
+3. Mixin
+4. Parameters
+*/
+
+$primaryC: rgb(69, 209, 231);
+$secondoryC: yellow;
+$bgColor: rgb(17, 7, 62);
+$fontS: 30px;
+$align: center;
+$fontColor: #405001;
+$hoverColor: red;
+
+
+//3.mixin = Reusing common CSS patterns (like flex centering, button styles, etc.) by crating a variable and defining the variable with the properties @include.without using the same properties again and again under a class we use this mixins 
+//Accepting parameters so you can pass in colors, sizes, or other values.
+@mixin varName($margin){  //usage  @include varName
+    padding: 0;
+    margin: $margin;
+    border: none;
+    outline: none;
+}
+
+
+//1.variable
+.one,
+.two,
+.three {
+    color: $primaryC;
+    background-color: $bgColor;
+    text-align: $align;
+    font-size: $fontS;
+    display: block;
+    border: 1px solid rgb(255, 175, 175);
+    margin-top: 30px;
+}
+
+body {
+    background-color: black;
+}
+
+// 2. Nested
+.nested {
+    padding-left: 40px;
+    font-size: $fontS;
+    background-color: $secondoryC;
+
+    ul {
+        list-style-type: none;
+        // padding: 0;
+        // margin: 0;
+        @include varName(0); //@mixin
+
+        li {
+            text-align: $align;
+            display: inline-block;
+
+            //   flex-direction: column;
+            a {
+                gap: 20px;
+                margin-right: 20px;
+                color: $fontColor;
+                text-decoration: none;
+                @include varName(20px);  //@mixin
+
+                &:hover {
+                    color: $hoverColor;
+                }
+
+                &::after {
+                    width: 100%;
+                }
+
+                &::before {
+                    content: "★"; // or "" if you just want a decorative bar
+                    font-size: 10px;
+                    color: $fontColor;
+                    margin-right: 4px;
+                }
+            }
+        }
+    }
+    .nested-2{
+        color: $primaryC
+    }
+}
+
+/* @mixin parameter(ANYNAME)
+@mixin menu-style($fontS, $bgColor) {
+  font-size: $fontS;
+  background-color: $bgColor;
+}
+
+.nested {
+  @include menu-style($fontS, $bgColor);
+}
+*/ 
